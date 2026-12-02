@@ -24,6 +24,7 @@ import os
 # Allow importing generate_streak from sibling
 sys.path.insert(0, str(__file__.replace("test_streak.py", "")))
 from generate_streak import calculate_streaks, generate_svg, fmt_date_range
+from fetch_public_counts import parse_public_contributions_html
 
 PASS = "✓"
 FAIL = "✗"
@@ -141,6 +142,22 @@ try:
     check("SVG: parses as valid XML", True)
 except ET.ParseError as e:
     check("SVG: parses as valid XML", False, str(e))
+
+# ── Test 10: Public HTML parsing ──────────────────────────────────────────────
+print("\n=== Unit Tests: Public HTML Parsing ===\n")
+sample_html = """
+<h2>1,234 contributions in the last year</h2>
+<table>
+  <td data-date="2026-12-01" id="cell-1"></td>
+  <td data-date="2026-12-02" id="cell-2"></td>
+</table>
+<tool-tip for="cell-1">5 contributions on December 1.</tool-tip>
+<tool-tip for="cell-2">No contributions on December 2.</tool-tip>
+"""
+parsed_daily, parsed_total = parse_public_contributions_html(sample_html)
+check("HTML parse: header total", parsed_total == "1,234", f"got {parsed_total}")
+check("HTML parse: Dec 1 count=5", parsed_daily.get("2026-12-01") == 5, f"got {parsed_daily.get('2026-12-01')}")
+check("HTML parse: Dec 2 count=0", parsed_daily.get("2026-12-02") == 0, f"got {parsed_daily.get('2026-12-02')}")
 
 # ── Summary ───────────────────────────────────────────────────────────────────
 print(f"\n=== Summary ===")

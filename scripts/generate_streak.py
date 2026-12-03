@@ -16,6 +16,7 @@ This script:
 import os
 import sys
 import json
+import html
 import datetime
 import urllib.request
 import urllib.error
@@ -404,6 +405,7 @@ def generate_svg(stats: dict) -> str:
 
 def generate_error_svg(message: str) -> str:
     """Generate a minimal error state SVG without destroying the existing card."""
+    safe_msg = html.escape(message[:80])
     return """\
 <svg width="800" height="195" viewBox="0 0 800 195"
      xmlns="http://www.w3.org/2000/svg">
@@ -422,7 +424,7 @@ def generate_error_svg(message: str) -> str:
         font-family="'Segoe UI',Arial,sans-serif" font-size="10" fill="#484F58">
     Will retry on next scheduled run · Asia/Dhaka timezone
   </text>
-</svg>""" % message[:80]
+</svg>""" % safe_msg
 
 
 # ─── Verification Helper ─────────────────────────────────────────────────────

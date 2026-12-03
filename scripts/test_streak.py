@@ -23,7 +23,7 @@ import os
 
 # Allow importing generate_streak from sibling
 sys.path.insert(0, str(__file__.replace("test_streak.py", "")))
-from generate_streak import calculate_streaks, generate_svg, fmt_date_range
+from generate_streak import calculate_streaks, generate_svg, generate_error_svg, fmt_date_range
 from fetch_public_counts import parse_public_contributions_html
 
 PASS = "✓"
@@ -158,6 +158,16 @@ parsed_daily, parsed_total = parse_public_contributions_html(sample_html)
 check("HTML parse: header total", parsed_total == "1,234", f"got {parsed_total}")
 check("HTML parse: Dec 1 count=5", parsed_daily.get("2026-12-01") == 5, f"got {parsed_daily.get('2026-12-01')}")
 check("HTML parse: Dec 2 count=0", parsed_daily.get("2026-12-02") == 0, f"got {parsed_daily.get('2026-12-02')}")
+
+# ── Test 11: Error SVG XML escaping ───────────────────────────────────────────
+print("\n=== Unit Tests: Error SVG ===\n")
+err_svg = generate_error_svg("API error: <500> & timeout")
+check("Error SVG: escapes XML chars", "&lt;500&gt; &amp; timeout" in err_svg)
+try:
+    ET.fromstring(err_svg)
+    check("Error SVG: parses as valid XML", True)
+except ET.ParseError as e:
+    check("Error SVG: parses as valid XML", False, str(e))
 
 # ── Summary ───────────────────────────────────────────────────────────────────
 print(f"\n=== Summary ===")

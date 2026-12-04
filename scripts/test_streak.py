@@ -115,8 +115,9 @@ check("Hist: longest_start=May1", stats["longest_start"] == "2026-05-01")
 
 # ── Test 8: Date range formatting ─────────────────────────────────────────────
 print("\n=== Unit Tests: Date Formatting ===\n")
-check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") != "—")
-check("fmt_range multi-day", fmt_date_range("2026-10-24", "2026-11-09") != "—")
+check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") == "Nov 7", f"got {fmt_date_range('2026-11-07', '2026-11-07')}")
+check("fmt_range same month", fmt_date_range("2026-11-01", "2026-11-09") == "Nov 1–9", f"got {fmt_date_range('2026-11-01', '2026-11-09')}")
+check("fmt_range multi-day", fmt_date_range("2026-10-24", "2026-11-09") == "Oct 24 – Nov 9", f"got {fmt_date_range('2026-10-24', '2026-11-09')}")
 check("fmt_range None", fmt_date_range(None, None) == "—")
 
 # ── Test 9: SVG generation ─────────────────────────────────────────────────────

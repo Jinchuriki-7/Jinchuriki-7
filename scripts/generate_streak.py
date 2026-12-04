@@ -278,7 +278,7 @@ def fmt_date_range(start: str | None, end: str | None) -> str:
     if s == e:
         return _fmt(s)
     if s.year == e.year and s.month == e.month:
-        return f"{s.day}–{_fmt(e)}"
+        return f"{_fmt(s)}–{e.day}"
     return f"{_fmt(s)} – {_fmt(e)}"
 
 

@@ -23,7 +23,7 @@ import os
 
 # Allow importing generate_streak from sibling
 sys.path.insert(0, str(__file__.replace("test_streak.py", "")))
-from generate_streak import calculate_streaks, generate_svg, generate_error_svg, fmt_date_range
+from generate_streak import calculate_streaks, generate_svg, generate_error_svg, fmt_date, fmt_date_range
 from fetch_public_counts import parse_public_contributions_html
 
 PASS = "✓"
@@ -119,6 +119,8 @@ check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") == "Nov 7
 check("fmt_range same month", fmt_date_range("2026-11-01", "2026-11-09") == "Nov 1–9", f"got {fmt_date_range('2026-11-01', '2026-11-09')}")
 check("fmt_range multi-day", fmt_date_range("2026-10-24", "2026-11-09") == "Oct 24 – Nov 9", f"got {fmt_date_range('2026-10-24', '2026-11-09')}")
 check("fmt_range None", fmt_date_range(None, None) == "—")
+check("fmt_date single", fmt_date("2026-11-07") == "7 Nov", f"got {fmt_date('2026-11-07')}")
+check("fmt_date None", fmt_date(None) == "—")
 
 # ── Test 9: SVG generation ─────────────────────────────────────────────────────
 print("\n=== Unit Tests: SVG Generation ===\n")

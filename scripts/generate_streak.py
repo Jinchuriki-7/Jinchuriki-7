@@ -262,11 +262,11 @@ def calculate_streaks(daily: dict, today: datetime.date) -> dict:
 # ─── Date Formatting ─────────────────────────────────────────────────────────
 
 def fmt_date(date_str: str | None) -> str:
-    """Format YYYY-MM-DD to 'Nov 7' style."""
+    """Format YYYY-MM-DD to '7 Nov' style."""
     if not date_str:
         return "—"
     d = datetime.date.fromisoformat(date_str)
-    return d.strftime("%-d %b").lstrip("0") if sys.platform != "win32" else d.strftime("%d %b").lstrip("0")
+    return f"{d.day} {d.strftime('%b')}"
 
 
 def fmt_date_range(start: str | None, end: str | None) -> str:
@@ -283,7 +283,7 @@ def fmt_date_range(start: str | None, end: str | None) -> str:
 
 
 def _fmt(d: datetime.date) -> str:
-    return d.strftime("%b %-d") if sys.platform != "win32" else d.strftime("%b %d").replace(" 0", " ")
+    return f"{d.strftime('%b')} {d.day}"
 
 
 # ─── SVG Generation ──────────────────────────────────────────────────────────

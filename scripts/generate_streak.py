@@ -73,10 +73,7 @@ def fetch_contributions(token: str, username: str) -> dict:
     Returns: dict of {date_str: count} e.g. {"2026-11-07": 69}
     """
     # Fetch last 12 months to cover all possible streak scenarios
-    if hasattr(DHAKA_TZ, 'localize'):
-        now_dhaka = datetime.datetime.now(DHAKA_TZ)
-    else:
-        now_dhaka = datetime.datetime.now(DHAKA_TZ)
+    now_dhaka = datetime.datetime.now(DHAKA_TZ)
 
     today_dhaka = now_dhaka.date()
     one_year_ago = today_dhaka - datetime.timedelta(days=365)
@@ -371,8 +368,8 @@ def generate_svg(stats: dict) -> str:
     """Render the premium streak SVG from stats dict."""
     today = datetime.date.fromisoformat(stats["today"])
 
-    # Total range: "Jan 1 – Today"
-    total_range = f"All time"
+    # Total range: "All time"
+    total_range = "All time"
 
     # Current streak date range
     cs = stats["current_streak"]

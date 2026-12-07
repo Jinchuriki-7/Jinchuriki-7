@@ -16,13 +16,14 @@ from generate_streak import calculate_streaks, generate_svg
 DHAKA_TZ = datetime.timezone(datetime.timedelta(hours=6))
 
 
-def get_target_date() -> datetime.date:
+def get_target_date(argv: list[str] | None = None) -> datetime.date:
     """Return target date from CLI argument or today in Asia/Dhaka timezone."""
-    if len(sys.argv) > 1:
+    args = sys.argv if argv is None else argv
+    if len(args) > 1:
         try:
-            return datetime.date.fromisoformat(sys.argv[1])
+            return datetime.date.fromisoformat(args[1])
         except ValueError:
-            print(f"Warning: Invalid date format '{sys.argv[1]}'. Using current Dhaka date.")
+            print(f"Warning: Invalid date format '{args[1]}'. Using current Dhaka date.")
     return datetime.datetime.now(DHAKA_TZ).date()
 
 

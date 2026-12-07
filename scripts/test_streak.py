@@ -25,6 +25,7 @@ import os
 sys.path.insert(0, str(__file__.replace("test_streak.py", "")))
 from generate_streak import calculate_streaks, generate_svg, generate_error_svg, fmt_date, fmt_date_range
 from fetch_public_counts import parse_public_contributions_html
+from update_real_stats import DHAKA_TZ, get_target_date
 
 PASS = "✓"
 FAIL = "✗"
@@ -172,6 +173,13 @@ try:
     check("Error SVG: parses as valid XML", True)
 except ET.ParseError as e:
     check("Error SVG: parses as valid XML", False, str(e))
+
+# ── Test 12: Target date CLI parsing ──────────────────────────────────────────
+print("\n=== Unit Tests: Target Date CLI Parsing ===\n")
+check("Target date: valid arg", get_target_date(["prog", "2026-12-07"]) == datetime.date(2026, 12, 7))
+expected_dhaka_today = datetime.datetime.now(DHAKA_TZ).date()
+check("Target date: invalid arg fallback", get_target_date(["prog", "not-a-date"]) == expected_dhaka_today)
+check("Target date: no arg default", get_target_date(["prog"]) == expected_dhaka_today)
 
 # ── Summary ───────────────────────────────────────────────────────────────────
 print(f"\n=== Summary ===")

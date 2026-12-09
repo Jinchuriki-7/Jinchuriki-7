@@ -36,9 +36,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install pytz requests
-
       - name: Run unit tests
         run: |
           python scripts/test_streak.py

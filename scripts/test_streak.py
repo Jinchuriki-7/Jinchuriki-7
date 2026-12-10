@@ -155,14 +155,19 @@ sample_html = """
 <table>
   <td data-date="2026-12-01" id="cell-1"></td>
   <td data-date="2026-12-02" id="cell-2"></td>
+  <td data-date="2026-12-03" id="cell-3"></td>
 </table>
 <tool-tip for="cell-1">5 contributions on December 1.</tool-tip>
 <tool-tip for="cell-2">No contributions on December 2.</tool-tip>
+<tool-tip for="cell-3">1 contribution on December 3.</tool-tip>
 """
 parsed_daily, parsed_total = parse_public_contributions_html(sample_html)
 check("HTML parse: header total", parsed_total == "1,234", f"got {parsed_total}")
 check("HTML parse: Dec 1 count=5", parsed_daily.get("2026-12-01") == 5, f"got {parsed_daily.get('2026-12-01')}")
 check("HTML parse: Dec 2 count=0", parsed_daily.get("2026-12-02") == 0, f"got {parsed_daily.get('2026-12-02')}")
+check("HTML parse: Dec 3 singular=1", parsed_daily.get("2026-12-03") == 1, f"got {parsed_daily.get('2026-12-03')}")
+empty_daily, empty_total = parse_public_contributions_html("")
+check("HTML parse: empty input", empty_daily == {} and empty_total is None)
 
 # ── Test 11: Error SVG XML escaping ───────────────────────────────────────────
 print("\n=== Unit Tests: Error SVG ===\n")

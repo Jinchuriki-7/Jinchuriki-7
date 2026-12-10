@@ -4,6 +4,7 @@ Inspect and verify public contributions data directly from GitHub profile.
 """
 
 import re
+import sys
 import urllib.request
 
 
@@ -35,8 +36,9 @@ def fetch_public_contributions(username: str = 'Jinchuriki-7') -> tuple[dict[str
 
 
 def main():
+    username = sys.argv[1] if len(sys.argv) > 1 else 'Jinchuriki-7'
     try:
-        daily, header_total = fetch_public_contributions()
+        daily, header_total = fetch_public_contributions(username)
         if header_total:
             print(f'Total in last year header: {header_total}')
 

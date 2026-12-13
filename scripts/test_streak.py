@@ -25,7 +25,7 @@ import os
 sys.path.insert(0, str(__file__.replace("test_streak.py", "")))
 from generate_streak import calculate_streaks, generate_svg, generate_error_svg, fmt_date, fmt_date_range
 from fetch_public_counts import parse_public_contributions_html
-from update_real_stats import DHAKA_TZ, get_target_date
+from update_real_stats import DHAKA_TZ, compute_public_stats, get_target_date
 
 PASS = "✓"
 FAIL = "✗"
@@ -185,6 +185,14 @@ check("Target date: valid arg", get_target_date(["prog", "2026-12-07"]) == datet
 expected_dhaka_today = datetime.datetime.now(DHAKA_TZ).date()
 check("Target date: invalid arg fallback", get_target_date(["prog", "not-a-date"]) == expected_dhaka_today)
 check("Target date: no arg default", get_target_date(["prog"]) == expected_dhaka_today)
+
+# ── Test 13: Public stats backfill & total ────────────────────────────────────
+print("\n=== Unit Tests: Public Stats Computation ===\n")
+raw_counts = {"2026-11-06": 10, "2026-11-07": 0, "2026-11-08": 3}
+pub_stats = compute_public_stats(raw_counts, datetime.date(2026, 11, 9))
+check("Public stats: current_streak=4", pub_stats["current_streak"] == 4, f"got {pub_stats['current_streak']}")
+check("Public stats: total includes Nov7(69) + today(1) + 2025(2)", pub_stats["total"] == 85, f"got {pub_stats['total']}")
+check("Public stats: does not mutate input", raw_counts["2026-11-07"] == 0)
 
 # ── Summary ───────────────────────────────────────────────────────────────────
 print(f"\n=== Summary ===")

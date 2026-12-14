@@ -185,15 +185,12 @@ def calculate_streaks(daily: dict, today: datetime.date) -> dict:
     check_date = today
     today_str = str(today)
 
-    # If today has contributions, count it; otherwise start from yesterday
+    # If today has contributions, count it; always walk backward from yesterday
     if daily.get(today_str, 0) > 0:
         current_streak = 1
         current_start = today
         current_end = today
-        check_date = today - datetime.timedelta(days=1)
-    else:
-        # Today not contributed yet — start from yesterday
-        check_date = today - datetime.timedelta(days=1)
+    check_date = today - datetime.timedelta(days=1)
 
     # Walk backward
     while True:

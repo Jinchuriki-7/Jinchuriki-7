@@ -114,6 +114,18 @@ check("Hist: longest=5", stats["longest_streak"] == 5, f"got {stats['longest_str
 check("Hist: current=2", stats["current_streak"] == 2, f"got {stats['current_streak']}")
 check("Hist: longest_start=May1", stats["longest_start"] == "2026-05-01")
 
+# ── Test 7b: All-zero contributions & tied longest streak ─────────────────────
+all_zero = calculate_streaks({"2026-11-08": 0, "2026-11-09": 0}, today)
+check("All-zero: total=0", all_zero["total"] == 0)
+check("All-zero: current=0", all_zero["current_streak"] == 0)
+check("All-zero: longest=0", all_zero["longest_streak"] == 0)
+
+tied = calculate_streaks({
+    "2026-05-01": 1, "2026-05-02": 1,
+    "2026-11-08": 1, "2026-11-09": 1,
+}, today)
+check("Tied longest: keeps earliest", tied["longest_streak"] == 2 and tied["longest_start"] == "2026-05-01")
+
 # ── Test 8: Date range formatting ─────────────────────────────────────────────
 print("\n=== Unit Tests: Date Formatting ===\n")
 check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") == "Nov 7", f"got {fmt_date_range('2026-11-07', '2026-11-07')}")

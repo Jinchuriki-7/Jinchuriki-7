@@ -160,6 +160,23 @@ try:
 except ET.ParseError as e:
     check("SVG: parses as valid XML", False, str(e))
 
+zero_svg = generate_svg({
+    "total": 0,
+    "current_streak": 0,
+    "current_start": None,
+    "current_end": None,
+    "longest_streak": 0,
+    "longest_start": None,
+    "longest_end": None,
+    "today": "2026-12-15",
+})
+check("SVG zero-streak: contains 0", ">0<" in zero_svg)
+try:
+    ET.fromstring(zero_svg)
+    check("SVG zero-streak: parses as valid XML", True)
+except ET.ParseError as e:
+    check("SVG zero-streak: parses as valid XML", False, str(e))
+
 # ── Test 10: Public HTML parsing ──────────────────────────────────────────────
 print("\n=== Unit Tests: Public HTML Parsing ===\n")
 sample_html = """

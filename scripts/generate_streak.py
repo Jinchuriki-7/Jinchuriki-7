@@ -20,7 +20,6 @@ import html
 import datetime
 import urllib.request
 import urllib.error
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 try:
@@ -61,7 +60,7 @@ def build_query(username: str, from_date: str, to_date: str) -> str:
     """ % (username, from_date, to_date)
 
 
-def fetch_contributions(token: str, username: str) -> dict:
+def fetch_contributions(token: str, username: str) -> tuple[dict[str, int], datetime.date, int]:
     """
     Fetch up to 1 year of contribution data via GitHub GraphQL.
 

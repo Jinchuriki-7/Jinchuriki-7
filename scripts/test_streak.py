@@ -134,6 +134,7 @@ check("fmt_range multi-day", fmt_date_range("2026-10-24", "2026-11-09") == "Oct 
 check("fmt_range cross-year", fmt_date_range("2026-12-28", "2027-01-03") == "Dec 28 – Jan 3", f"got {fmt_date_range('2026-12-28', '2027-01-03')}")
 check("fmt_range None", fmt_date_range(None, None) == "—")
 check("fmt_date single", fmt_date("2026-11-07") == "7 Nov", f"got {fmt_date('2026-11-07')}")
+check("fmt_date double digit", fmt_date("2026-12-19") == "19 Dec", f"got {fmt_date('2026-12-19')}")
 check("fmt_date None", fmt_date(None) == "—")
 
 # ── Test 9: SVG generation ─────────────────────────────────────────────────────

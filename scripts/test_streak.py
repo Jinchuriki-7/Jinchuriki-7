@@ -133,6 +133,7 @@ check("fmt_range same month", fmt_date_range("2026-11-01", "2026-11-09") == "Nov
 check("fmt_range multi-day", fmt_date_range("2026-10-24", "2026-11-09") == "Oct 24 – Nov 9", f"got {fmt_date_range('2026-10-24', '2026-11-09')}")
 check("fmt_range cross-year", fmt_date_range("2026-12-28", "2027-01-03") == "Dec 28 – Jan 3", f"got {fmt_date_range('2026-12-28', '2027-01-03')}")
 check("fmt_range None", fmt_date_range(None, None) == "—")
+check("fmt_range partial None", fmt_date_range("2026-12-20", None) == "—" and fmt_date_range(None, "2026-12-20") == "—")
 check("fmt_date single", fmt_date("2026-11-07") == "7 Nov", f"got {fmt_date('2026-11-07')}")
 check("fmt_date double digit", fmt_date("2026-12-19") == "19 Dec", f"got {fmt_date('2026-12-19')}")
 check("fmt_date None", fmt_date(None) == "—")

@@ -22,7 +22,7 @@
 
   <text x="133" y="118"
         text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif"
-        font-size="52" font-weight="700" fill="#FFFFFF">488</text>
+        font-size="52" font-weight="700" fill="#FFFFFF">491</text>
 
   <text x="133" y="148"
         text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif"
@@ -40,7 +40,7 @@
 
   <text x="400" y="128"
         text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif"
-        font-size="52" font-weight="700" fill="#FFFFFF">6</text>
+        font-size="52" font-weight="700" fill="#FFFFFF">7</text>
 
   <text x="400" y="143"
         text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif"
@@ -48,7 +48,7 @@
 
   <text x="400" y="162"
         text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif"
-        font-size="12" fill="#8B949E">Dec 18–23</text>
+        font-size="12" fill="#8B949E">Dec 18–24</text>
 
   <!-- ── Column 3: Longest Streak ── -->
   <text x="667" y="58"
@@ -70,6 +70,6 @@
   <!-- Footer: timezone label -->
   <text x="400" y="184"
         text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif"
-        font-size="10" fill="#484F58">🕐 Asia/Dhaka (UTC+6) · Updated Dec 23, 2026</text>
+        font-size="10" fill="#484F58">🕐 Asia/Dhaka (UTC+6) · Updated Dec 24, 2026</text>
 
 </svg>

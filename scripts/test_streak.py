@@ -227,6 +227,7 @@ check("Public stats: does not mutate input", raw_counts["2026-11-07"] == 0)
 
 preserved = compute_public_stats({"2026-11-07": 12, "2026-11-08": 3}, datetime.date(2026, 11, 8))
 check("Public stats: preserves non-zero Nov7", preserved["total"] == 17, f"got {preserved['total']}")
+check("Public stats: preserves non-zero today", preserved["current_streak"] == 2, f"got {preserved['current_streak']}")
 
 # ── Test 14: GraphQL query builder ────────────────────────────────────────────
 print("\n=== Unit Tests: GraphQL Query Builder ===\n")

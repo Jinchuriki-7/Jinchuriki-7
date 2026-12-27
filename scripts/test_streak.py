@@ -204,6 +204,8 @@ check("HTML parse: empty input", empty_daily == {} and empty_total is None)
 print("\n=== Unit Tests: Error SVG ===\n")
 err_svg = generate_error_svg("API error: <500> & timeout")
 check("Error SVG: escapes XML chars", "&lt;500&gt; &amp; timeout" in err_svg)
+long_err_svg = generate_error_svg("E" * 120)
+check("Error SVG: truncates to 80 chars", ("E" * 80) in long_err_svg and ("E" * 81) not in long_err_svg)
 try:
     ET.fromstring(err_svg)
     check("Error SVG: parses as valid XML", True)

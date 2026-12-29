@@ -126,6 +126,13 @@ tied = calculate_streaks({
 }, today)
 check("Tied longest: keeps earliest", tied["longest_streak"] == 2 and tied["longest_start"] == "2026-05-01")
 
+cross_year = calculate_streaks({
+    "2026-12-30": 1,
+    "2026-12-31": 2,
+    "2027-01-01": 3,
+}, datetime.date(2027, 1, 1))
+check("Cross-year streak: current=3", cross_year["current_streak"] == 3 and cross_year["current_start"] == "2026-12-30")
+
 # ── Test 8: Date range formatting ─────────────────────────────────────────────
 print("\n=== Unit Tests: Date Formatting ===\n")
 check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") == "Nov 7", f"got {fmt_date_range('2026-11-07', '2026-11-07')}")

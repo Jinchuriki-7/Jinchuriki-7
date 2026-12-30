@@ -133,6 +133,13 @@ cross_year = calculate_streaks({
 }, datetime.date(2027, 1, 1))
 check("Cross-year streak: current=3", cross_year["current_streak"] == 3 and cross_year["current_start"] == "2026-12-30")
 
+leap_year = calculate_streaks({
+    "2028-02-28": 1,
+    "2028-02-29": 2,
+    "2028-03-01": 1,
+}, datetime.date(2028, 3, 1))
+check("Leap-year streak: current=3", leap_year["current_streak"] == 3 and leap_year["current_start"] == "2028-02-28")
+
 # ── Test 8: Date range formatting ─────────────────────────────────────────────
 print("\n=== Unit Tests: Date Formatting ===\n")
 check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") == "Nov 7", f"got {fmt_date_range('2026-11-07', '2026-11-07')}")

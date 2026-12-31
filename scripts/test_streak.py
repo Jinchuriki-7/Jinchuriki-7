@@ -140,6 +140,14 @@ leap_year = calculate_streaks({
 }, datetime.date(2028, 3, 1))
 check("Leap-year streak: current=3", leap_year["current_streak"] == 3 and leap_year["current_start"] == "2028-02-28")
 
+broken = calculate_streaks({
+    "2026-12-25": 2,
+    "2026-12-26": 3,
+    "2026-12-30": 0,
+    "2026-12-31": 0,
+}, datetime.date(2026, 12, 31))
+check("Broken streak: current=0, longest=2", broken["current_streak"] == 0 and broken["longest_streak"] == 2)
+
 # ── Test 8: Date range formatting ─────────────────────────────────────────────
 print("\n=== Unit Tests: Date Formatting ===\n")
 check("fmt_range same day", fmt_date_range("2026-11-07", "2026-11-07") == "Nov 7", f"got {fmt_date_range('2026-11-07', '2026-11-07')}")
